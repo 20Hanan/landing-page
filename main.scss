@@ -1,0 +1,383 @@
+$primary-color: #1bbca3;
+$default-color: #444444;
+$heading-color: #384f4b;
+$white-color: #ffffff;
+$gray-bg: #f2f5f4;
+$navbar-height: 4rem;
+p {
+  color: $default-color;
+}
+@mixin flex {
+  display: flex;
+  align-items: center;
+}
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+@mixin heading-decoration {
+  content: "";
+  width: 50px;
+  height: 2px;
+  background: $primary-color;
+  display: inline-block;
+  margin-inline: 0.5rem;
+}
+@mixin reg-button {
+  background-color: $primary-color;
+  color: $white-color;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+}
+
+@mixin service-cards {
+  padding: 1rem;
+
+  margin-block: 1rem;
+  box-shadow: 1px 1px 25px 1px rgba(23, 23, 23, 0.162);
+  position: relative;
+  overflow: hidden;
+}
+
+.nav12 {
+  @include flex-center;
+  background-color: $white-color;
+  height: $navbar-height;
+  padding: 1rem;
+  box-shadow: 0px 5px 10px 0px rgba(107, 107, 107, 0.5);
+  z-index: 10;
+  div {
+    @include flex;
+    justify-content: end;
+  }
+  a {
+    color: $heading-color;
+  }
+  li {
+    width: fit-content;
+
+    margin-inline: 1rem;
+  }
+  li:hover {
+    background-color: $primary-color;
+    transition: 0.4s linear;
+    a {
+      color: $white-color;
+    }
+  }
+  li a {
+    color: $default-color;
+  }
+}
+header {
+  position: relative;
+  padding-top: $navbar-height;
+
+  .carousel-item img {
+    filter: grayscale(50%) brightness(0.6);
+    object-fit: cover;
+  }
+}
+.section-1 {
+  background-color: $white-color;
+  .about-heading:before,
+  .about-heading:after {
+    content: "";
+    width: 50px;
+    height: 2px;
+    background: $primary-color;
+    display: inline-block;
+    margin-inline: 0.5rem;
+  }
+
+  h2 {
+    color: $heading-color;
+  }
+  div {
+    margin-block: 1rem;
+  }
+
+  .about-img img {
+    width: 100%;
+  }
+}
+.about {
+  li {
+    margin-block: 1rem;
+    p {
+      margin-block: 1rem;
+      display: inline;
+    }
+    svg {
+      color: $primary-color;
+      margin-right: 0.5rem;
+    }
+  }
+  button {
+    @include reg-button;
+  }
+  button:hover {
+    background-color: #1ca08c;
+    transition: 0.2s linear;
+  }
+}
+.section-2 {
+  background-color: $gray-bg;
+  h2 {
+    color: $heading-color;
+  }
+  svg {
+    color: $primary-color;
+    margin-inline: 0.5rem;
+  }
+}
+.services {
+  text-align: center;
+  background-color: $white-color;
+  svg {
+    color: $primary-color;
+    // z-index: 3;
+  }
+
+  h2 {
+    color: $heading-color;
+  }
+  h2:after,
+  h2:before {
+    @include heading-decoration;
+  }
+  .s-card {
+  &:hover  svg {
+      color: white;
+      z-index: 3;
+    }
+    h3 {
+      color: $heading-color;
+    }
+    @include service-cards;
+    
+    .layer {
+      position: absolute;
+      top: 100%;
+      height: 100%;
+      width: 100%;
+      left: 0;
+      background: $primary-color;
+      transition: 0.5s;
+      transition-delay: 0.1s;
+      // z-index: 2;
+    }
+    &:hover .layer {
+      cursor: pointer;
+      top: 0;
+    }
+    &:hover .content p,
+    &:hover .content h3
+    {
+      color: white;
+      cursor: pointer;
+    }
+    
+  }
+  .content {
+    h2 {
+      color: $heading-color;
+    }
+    // z-index: 2;
+    position: relative;
+  }
+}
+.call-to-action {
+ text-align: center;
+color: $white-color;
+p{
+  color: $white-color;
+}
+img{
+  
+  object-fit: cover;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+   top: 0;
+    left: 0;
+    display: block;
+
+
+
+}
+button{
+  background-color: transparent;
+  color: $white-color;
+  border: 2px solid $primary-color;
+  border-radius: 50px;
+  padding: 0.8rem 3.5rem;
+  &:hover{
+    background-color: $primary-color;
+    transition: 0.6s linear ;
+    
+  }
+  
+}
+}
+.more-services{
+  .more-services-card{
+  @include service-cards;
+&:hover img{
+  transform: scale(.9);
+  transition: 0.3s linear;
+  
+}
+
+  }
+
+  background-color: $white-color;
+  text-align: center;
+  h2{
+    color: $heading-color;
+    
+  }
+  h2:after,
+    h2:before {
+      @include heading-decoration;
+    }
+    img{
+      width: 100%;
+    }
+    h3{
+      color: $heading-color;
+    }
+}
+.portofolio{
+  background-color: $white-color;
+  text-align: center;
+  h2{
+    color: $heading-color;
+    
+  }
+  h2:after,
+    h2:before { 
+      @include heading-decoration;
+    }
+    ul li{
+      margin-block: 1rem;
+      color: $heading-color;
+      font-weight: 700;
+      &:hover{
+        color: $primary-color;
+        cursor: pointer;
+        transition: 0.3s linear;
+        }
+    }
+    img{
+      width: 100%;
+    }
+}
+.team{
+  background-color: $white-color;
+  text-align: center;
+  h2{
+    color: $heading-color;
+    
+        }
+    h2:after,
+    h2:before {
+        @include heading-decoration;}
+        img{
+          width: 100%;
+          &:hover{
+          filter: grayscale(40%);
+          cursor: pointer;
+          transition: 0.3s linear;
+        }
+        }
+}
+.questions{
+  background: $gray-bg;
+  
+}
+.contact{
+  background-color: $white-color;
+  text-align: center;
+  h2{
+    color: $heading-color;
+
+  }
+  h2:after,
+  h2:before {
+    @include heading-decoration;}
+    .contact-card{
+      text-align: left;
+      background: $gray-bg;
+      padding: 1rem;
+      padding-block: 1rem;
+      h3{
+        color: $heading-color;
+      }
+      svg{
+        margin-block: 1rem;
+        color: $primary-color;
+      }
+    }
+
+}
+.form{
+  text-align: left;
+  background-color: $gray-bg;
+
+  input[type=text], input[type=email], textarea {  
+  width: 100%;  
+  padding: 12px 20px;  
+  margin: 8px 0;  
+  display: inline-block;  
+  border: 1px solid #ccc;  
+  // box-sizing: border-box;  
+  border-radius: 4px;  
+}  
+
+button {  
+  background-color: $primary-color;  
+  color: white;  
+  padding: 12px 20px;  
+  margin: 8px 0;  
+  border: none;  
+  cursor: pointer;  
+
+  border-radius: 4px;  
+}  
+
+button:hover {  
+  opacity: 0.9;  
+}  
+}
+footer{
+  background-color: #0e1a18;
+  color: $white-color;
+  p{
+    color: $white-color;
+  }
+  .s-icons{
+    svg{
+      color:gray;
+    }
+  button{
+    background-color: transparent;
+    border: 1px solid gray;
+    border-radius: 60%;
+    padding: 0.5rem;
+    margin-inline:0.5rem;
+    &:hover svg{
+         color: $primary-color;
+      
+      transition: 0.3s linear;
+      }
+    &:hover {
+      border: 1px solid $primary-color;
+      transition: 0.3s linear;
+      }
+  }
+  }
+}
